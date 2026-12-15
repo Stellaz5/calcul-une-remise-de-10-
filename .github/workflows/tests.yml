@@ -1,0 +1,25 @@
+name: Tests unitaires
+
+on:
+  push:
+    branches:
+      - uc-formulaire
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Exécuter les tests unitaires dans /test
+        run: |
+          for file in test/*.php; do
+            echo "Exécution de $file..."
+            php "$file"
+          done
