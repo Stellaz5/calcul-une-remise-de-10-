@@ -23,4 +23,3 @@ jobs:
 
       - name: Lancer PHPUnit
         run: vendor/bin/phpunit test
-
