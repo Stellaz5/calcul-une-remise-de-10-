@@ -18,8 +18,8 @@ jobs:
           php-version: '8.2'
           tools: composer
 
-      - name: Installer les dépendances
-        run: composer install --no-interaction --prefer-dist
+      - name: Lancer PHPUnit
+        run: php vendor/bin/phpunit test/TestRemise.php
 
       - name: Lancer PHPUnit
         run: vendor/bin/phpunit test
